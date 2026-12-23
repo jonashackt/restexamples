@@ -26,3 +26,6 @@ logback.out.xml
 
 # Docker
 builds
+
+# gh-aw audit/log downloads (started from any directory, see renovate-repair README)
+**/.github/aw/logs/
