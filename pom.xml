@@ -23,7 +23,6 @@
 		<java.version>17</java.version>
 		<springdoc-openapi.version>1.8.0</springdoc-openapi.version>
 		<rest-assured.version>7.0.1</rest-assured.version>
-		<git-commit-id-plugin.version>4.9.10</git-commit-id-plugin.version>
 	</properties>
 
 	<dependencies>
@@ -75,13 +74,15 @@
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
 			<plugin>
-				<groupId>pl.project13.maven</groupId>
-				<artifactId>git-commit-id-plugin</artifactId>
-				<version>${git-commit-id-plugin.version}</version>
+				<groupId>io.github.git-commit-id</groupId>
+				<artifactId>git-commit-id-maven-plugin</artifactId>
 				<executions>
 					<execution>
 						<id>generate-git-properties-in-this-phase-already</id>
 						<phase>generate-sources</phase>
+						<goals>
+							<goal>revision</goal>
+						</goals>
 					</execution>
 				</executions>
 			</plugin>
