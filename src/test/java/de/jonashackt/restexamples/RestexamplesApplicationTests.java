@@ -2,11 +2,11 @@ package de.jonashackt.restexamples;
 
 import de.jonashackt.restexamples.controller.Controller;
 import io.restassured.RestAssured;
-import org.apache.http.HttpStatus;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.client.RestTemplate;
 
 import static io.restassured.RestAssured.get;
@@ -51,7 +51,7 @@ public class RestexamplesApplicationTests {
         .when() // can be ommited when GET only
             .get("/restexamples/hello")
         .then()
-            .statusCode(HttpStatus.SC_OK)
+            .statusCode(HttpStatus.OK.value())
             .assertThat()
 				.body(is(Controller.RESPONSE));
     }
@@ -60,7 +60,7 @@ public class RestexamplesApplicationTests {
 	check_if_responded_branch_name_is_correct() {
 		get("/restexamples/branchname")
 		.then()
-			.statusCode(HttpStatus.SC_OK)
+			.statusCode(HttpStatus.OK.value())
 			.equals(Controller.BRANCH_RESPONSE + "master");
 	}
 
