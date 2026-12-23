@@ -38,6 +38,7 @@ imports:
       build_cmd: mvn package --batch-mode --no-transfer-progress
       app_description: a Spring Boot Maven application with a REST API
       protected_excludes: ["/pom.xml"]
+      migrations: majors
 ---
 
 # Renovate repair
